@@ -61,6 +61,13 @@
 .brand-mark.jio,.brand-mark.money,.brand-mark.make,.brand-mark.electro,.brand-mark.toyota{background:#101722;border-color:#344153}
 .brand-mark.jio img,.brand-mark.money img,.brand-mark.make img,.brand-mark.electro img,.brand-mark.toyota img{width:68px;height:68px;object-fit:contain;filter:none;mix-blend-mode:normal}
 .brand-mark.ajio img{width:150px;height:70px;object-fit:contain}
+/* Tighter, consistent spacing for project logos and headings */
+.project .project-top{margin-bottom:8px}
+.project .project-brand{display:block;width:48px;height:48px;max-width:48px;max-height:48px;object-fit:contain;object-position:center;padding:5px;margin:0 0 10px;flex:0 0 48px}
+.project .project-brand-pair{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 10px;padding:0;min-height:48px}
+.project .project-brand-pair .project-brand{margin:0;width:48px;height:48px}
+.project h3{margin:0 0 8px}
+@media(max-width:600px){.project .project-brand,.project .project-brand-pair .project-brand{width:44px;height:44px;max-width:44px;max-height:44px;flex-basis:44px}.project .project-brand-pair{min-height:44px;gap:8px}}
 </style>
 </head>
 <body>
