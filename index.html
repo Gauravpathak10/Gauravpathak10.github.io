@@ -23,21 +23,16 @@
 #stack .toolkit-hint{margin:0 0 18px}
 @media(max-width:800px){#stack .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){#stack .stack-grid{grid-template-columns:1fr}}
-/* Uniform logo-only brand cards */
-.brand-marquee{overflow:hidden}
-.brand-track{align-items:center;gap:16px}
-.brand-mark{width:190px;min-width:190px;height:104px;padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #ffffff18;box-shadow:0 8px 24px #0003}
-.brand-mark img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:transparent;border-radius:0;padding:0}
+/* Brand carousel: fixed viewport, natural logo proportions, zero cropping */
+.brand-marquee{width:100%;max-width:100%;overflow:hidden}
+.brand-track{display:flex;align-items:center;gap:16px;width:max-content;min-width:max-content}
+.brand-mark{box-sizing:border-box;flex:0 0 190px;width:190px;min-width:190px;height:104px;padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #ffffff18;box-shadow:0 8px 24px #0003}
+.brand-mark img{display:block;flex:0 1 auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:transparent;border-radius:0;padding:0;margin:auto}
 .brand-mark span{display:none!important}
 .brand-mark.ajio{background:#233846}
-.brand-mark.jio{background:#fff}
-.brand-mark.money{background:#fff}
-.brand-mark.make{background:#fff}
-.brand-mark.electro{background:#fff}
-.brand-mark.toyota{background:#fff}
-.brand-mark.ajio img{filter:none}
-.brand-mark.jio img,.brand-mark.money img,.brand-mark.make img,.brand-mark.electro img,.brand-mark.toyota img{object-fit:contain}
-@media(max-width:600px){.brand-mark{width:150px;min-width:150px;height:88px;padding:10px}}
+.brand-mark.jio,.brand-mark.money,.brand-mark.make,.brand-mark.electro,.brand-mark.toyota{background:#fff}
+.brand-mark img{opacity:1!important;filter:none!important}
+@media(max-width:600px){.brand-mark{flex-basis:150px;width:150px;min-width:150px;height:88px;padding:10px}}
 /* Critical visibility safeguard: content must never depend on scroll animation JS */
 .reveal,.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
 </style>
