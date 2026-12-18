@@ -38,6 +38,8 @@
 .brand-mark.ajio img{filter:none}
 .brand-mark.jio img,.brand-mark.money img,.brand-mark.make img,.brand-mark.electro img,.brand-mark.toyota img{object-fit:contain}
 @media(max-width:600px){.brand-mark{width:150px;min-width:150px;height:88px;padding:10px}}
+/* Critical visibility safeguard: content must never depend on scroll animation JS */
+.reveal,.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
 </style>
 </head>
 <body>
