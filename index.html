@@ -35,6 +35,26 @@
 @media(max-width:600px){.brand-mark{flex-basis:150px;width:150px;min-width:150px;height:88px;padding:10px}}
 /* Critical visibility safeguard: content must never depend on scroll animation JS */
 .reveal,.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
+/* Inspired glass footer */
+.site-footer{position:relative;overflow:hidden;padding:64px 0 24px;background:linear-gradient(180deg,#080d18 0%,#070b13 100%);border-top:1px solid #26364b}
+.site-footer:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#173b5a55,transparent 58%);pointer-events:none}
+.footer-wrap{position:relative;z-index:1;text-align:center}
+.footer-wordmark{display:block;font-size:clamp(42px,9vw,112px);line-height:1.05;font-weight:800;letter-spacing:-.075em;color:#e8edf5;text-transform:uppercase;text-shadow:0 8px 30px #0008;transition:letter-spacing .35s,color .35s}
+.footer-wordmark span{color:var(--lime)}
+.footer-wordmark:hover{letter-spacing:-.045em;color:#fff}
+.footer-rule{height:1px;margin:28px 0 30px;background:linear-gradient(90deg,transparent,#24466a 20%,#38628a 50%,#24466a 80%,transparent)}
+.footer-nav{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap}
+.footer-nav a{font-size:14px;color:#d2d9e4;transition:color .2s,transform .25s}
+.footer-nav a:hover{color:var(--lime);transform:translateY(-3px)}
+.footer-socials{display:flex;justify-content:center;gap:18px;margin:34px 0 42px}
+.social-orb{width:64px;height:64px;display:grid;place-items:center;border:1px solid #244b70;border-radius:50%;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:inset 0 1px #ffffff18,0 8px 24px #0005;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s cubic-bezier(.2,1.5,.4,1),background .3s,border-color .3s,box-shadow .3s}
+.social-orb svg{width:27px;height:27px;fill:#b9c5d4;transition:fill .25s,transform .25s}
+.social-orb:hover{transform:translateY(-8px) scale(1.08);border-color:#8fc8ff;background:linear-gradient(145deg,#7fc8ff40,#ffffff12);box-shadow:inset 0 1px #ffffff55,0 12px 32px #3b9ee633,0 0 22px #4aa6ed22}
+.social-orb:hover svg{fill:#fff;transform:scale(1.08)}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #ffffff13;padding-top:20px;color:#8793a4;font:11px "DM Mono",monospace}
+.footer-bottom a{color:#aab5c3}.footer-bottom a:hover{color:var(--lime)}
+@media(max-width:600px){.site-footer{padding:48px 0 20px}.footer-nav{gap:14px 22px}.footer-nav a{font-size:12px}.footer-socials{margin:28px 0 34px}.social-orb{width:54px;height:54px}.footer-bottom{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.footer-wordmark,.footer-nav a,.social-orb,.social-orb svg{transition:none!important}}
 </style>
 </head>
 <body>
@@ -73,7 +93,7 @@
 </div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact reveal"><div><div class="section-kicker">06 / Contact</div><h2>Have a challenging problem to solve?</h2><p>I'm always open to thoughtful conversations about engineering, products and opportunities.</p></div><a class="btn btn-primary" href="mailto:pathakgaurav809@gmail.com">Say hello ↗</a></div></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Gaurav Pathak · Built with curiosity and care.</span><div class="social"><a href="https://linkedin.com/in/gaurav-pathak-a82426218" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/Gauravpathak10" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:pathakgaurav809@gmail.com">EMAIL ↗</a></div></div></footer>
+<footer class="site-footer"><div class="wrap footer-wrap"><a class="footer-wordmark" href="#home" aria-label="Back to top">GAURAV PATHAK<span>.</span></a><div class="footer-rule"></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#personal-projects">Personal projects</a><a href="#contact">Contact</a></nav><div class="footer-socials"><a class="social-orb" href="https://linkedin.com/in/gaurav-pathak-a82426218" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM3.7 9h3v11h-3V9Zm5 0h2.9v1.5h.1A3.2 3.2 0 0 1 14.6 8.7c3.1 0 3.7 2 3.7 4.6V20h-3v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20h-3V9Z"/></svg></a><a class="social-orb" href="https://github.com/Gauravpathak10" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.3 3.5 1.6.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a class="social-orb" href="mailto:pathakgaurav809@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Zm9 7.1 8.2-5.3H3.8l8.2 5.3Zm-9 4.4h18V9.1l-8.2 5.3a1.5 1.5 0 0 1-1.6 0L3 9.1V17Z"/></svg></a></div><div class="footer-bottom"><span>© <span id="year"></span> Gaurav Pathak. All rights reserved.</span><a href="#home">Back to top ↑</a></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
