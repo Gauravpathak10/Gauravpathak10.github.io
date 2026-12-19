@@ -129,6 +129,16 @@
 @media(max-width:540px){.hero-avatar{min-height:355px;margin-top:4px}.hero-avatar-svg{width:min(100%,370px)}.avatar-chip{font-size:8px;padding:8px 10px}.avatar-chip-top{top:8%;right:0}.avatar-chip-bottom{bottom:7%;left:0}.avatar-orbit-outer{width:100%;height:72%}.avatar-orbit-inner{width:82%;height:60%}}
 @media(prefers-reduced-motion:reduce){.hero-grid>div:first-child>*,.avatar-character,.avatar-head,.avatar-bulb,.avatar-glow,.avatar-orbit,.avatar-orbit-dots{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}}
 
+
+/* The desk books mirror the engineering values in the hero */
+.avatar-book{transform-box:fill-box;transform-origin:center;transition:filter .25s}
+.avatar-book-business{animation:book-settle 5.6s ease-in-out infinite}
+.avatar-book-leadership{animation:book-settle 5.6s ease-in-out .12s infinite}
+.avatar-book-ownership{animation:book-settle 5.6s ease-in-out .24s infinite}
+.avatar-book-technical{animation:book-settle 5.6s ease-in-out .36s infinite}
+@keyframes book-settle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}
+@media(prefers-reduced-motion:reduce){.avatar-book{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -206,17 +216,42 @@
   <path d="M200 475 H329" stroke="#d5dce5" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
  </g>
 </g>
-<!-- Coffee and books -->
+<!-- Coffee and books: product-minded engineering principles -->
 <g class="avatar-desk" stroke-linejoin="round">
  <path d="M60 366 H105 V425 Q103 436 91 436 H74 Q61 433 60 422Z" fill="#c8d1d8" stroke="#8292a1" stroke-width="3"/>
  <path d="M105 378 Q130 374 126 396 Q123 412 105 407" fill="none" stroke="#9eacb9" stroke-width="8"/>
  <path d="M70 359 Q81 350 92 359" fill="none" stroke="#dce5ec" stroke-width="3" stroke-linecap="round"/>
- <rect x="423" y="357" width="76" height="29" rx="5" fill="#182334" stroke="#546477" stroke-width="2"/>
- <rect x="414" y="389" width="89" height="29" rx="5" fill="#263547" stroke="#66788c" stroke-width="2"/>
- <rect x="425" y="421" width="83" height="29" rx="5" fill="#17212e" stroke="#546477" stroke-width="2"/>
- <text x="461" y="376" fill="#dce5ed" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">React</text>
- <text x="458" y="408" fill="#c7f36b" font-size="12" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">Node.js</text>
- <text x="466" y="440" fill="#dce5ed" font-size="9" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">SYSTEM DESIGN</text>
+
+ <!-- Business Solutions -->
+ <g class="avatar-book avatar-book-business">
+  <rect x="411" y="347" width="118" height="25" rx="5" fill="#26394a" stroke="#6f91a8" stroke-width="1.5"/>
+  <path d="M421 355 h13 v10 h-13z M424 355 v-3 h7 v3 M417 359 h21" fill="none" stroke="#73d9d0" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="478" y="363" fill="#e5edf5" font-size="8.5" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700" letter-spacing=".1">BUSINESS SOLUTIONS</text>
+ </g>
+ <!-- Leadership -->
+ <g class="avatar-book avatar-book-leadership">
+  <rect x="402" y="376" width="127" height="25" rx="5" fill="#334052" stroke="#71839a" stroke-width="1.5"/>
+  <path d="M414 394 L414 382 L419 387 L424 382 L424 394Z" fill="none" stroke="#c7f36b" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M414 394 H424" stroke="#c7f36b" stroke-width="1.7"/>
+  <text x="474" y="392" fill="#f0f3f7" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700" letter-spacing=".4">LEADERSHIP</text>
+ </g>
+ <!-- Ownership -->
+ <g class="avatar-book avatar-book-ownership">
+  <rect x="410" y="405" width="119" height="25" rx="5" fill="#1c3540" stroke="#5c8c8f" stroke-width="1.5"/>
+  <path d="M421 411 L427 413 V418 Q427 422 421 425 Q415 422 415 418 V413Z" fill="none" stroke="#73d9d0" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M418 417 L420 419 L424 415" fill="none" stroke="#73d9d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="474" y="421" fill="#e8f1f2" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700" letter-spacing=".5">OWNERSHIP</text>
+ </g>
+ <!-- Technical: language badges rather than a framework list -->
+ <g class="avatar-book avatar-book-technical">
+  <rect x="400" y="434" width="129" height="25" rx="5" fill="#182432" stroke="#647b91" stroke-width="1.5"/>
+  <text x="408" y="450" fill="#c7f36b" font-size="12" font-family="monospace" font-weight="700">&lt;/&gt;</text>
+  <rect x="435" y="440" width="25" height="13" rx="3" fill="#263d56"/>
+  <text x="447.5" y="449.5" fill="#dbe8f5" font-size="8" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">JS</text>
+  <rect x="464" y="440" width="25" height="13" rx="3" fill="#264849"/>
+  <text x="476.5" y="449.5" fill="#d9ffb0" font-size="8" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">TS</text>
+  <text x="508" y="450" fill="#e8edf4" font-size="7" font-family="Arial,sans-serif" text-anchor="end" font-weight="700">TECH</text>
+ </g>
 </g>
 </svg>
 <span class="avatar-chip avatar-chip-top"><i></i> BUILD · OWN · SHIP</span><span class="avatar-chip avatar-chip-bottom">FRONTEND <b>×</b> BACKEND</span>
