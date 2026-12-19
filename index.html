@@ -188,6 +188,24 @@
 @media(max-width:540px){.buddy-card{padding:16px}.buddy-stage{min-height:318px;margin:12px 0}.buddy-avatar-image{width:min(100%,370px)}.buddy-speech{top:10px;right:8px;width:58%;padding:10px 11px}.buddy-speech p{font-size:11px}.buddy-speech strong{font-size:9px}.buddy-chip{font-size:8px;padding:5px 7px}.buddy-chip-one{top:16px;left:8px}.buddy-chip-two{bottom:10px;right:8px}.buddy-books{width:139px;right:4px;bottom:10px;gap:2px}.buddy-book{min-height:24px;font-size:7px;padding:3px 5px;gap:4px}.buddy-book svg{width:14px;height:14px}.buddy-book b{font-size:6px;padding:2px 3px}.buddy-journey-button{left:9px;bottom:10px;padding:8px 10px;font-size:10px}.buddy-terminal{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.buddy-card,.buddy-stage:before,.buddy-avatar-image,.buddy-speech,.buddy-chip,.buddy-terminal:after{animation:none!important;transition:none!important}.buddy-card{opacity:1!important}.buddy-avatar-image{opacity:1;transform:none!important}}
 
+
+/* Avatar image delivery and entrance: direct same-origin asset, no JS fetch chain */
+.buddy-stage{min-height:360px}
+.buddy-illustration{align-items:flex-end;justify-content:center;padding:0;overflow:visible}
+.buddy-avatar-arrival{position:absolute;z-index:2;left:50%;bottom:-2px;width:min(100%,340px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translate3d(calc(-50% + 125px),28px,0) scale(.78) rotate(4deg);transform-origin:center bottom;animation:buddy-avatar-enter 1.08s cubic-bezier(.18,.88,.25,1.12) .22s forwards}
+.buddy-avatar-image{display:block;width:100%;height:auto;object-fit:contain;opacity:1;transform:none;filter:drop-shadow(0 18px 22px #0009);animation:buddy-avatar-idle 5.4s ease-in-out 1.45s infinite;transition:filter .3s}
+.buddy-card:hover .buddy-avatar-arrival,.buddy-card:focus-visible .buddy-avatar-arrival{transform:translate3d(-50%,-5px,0) scale(1.025) rotate(-.5deg)}
+.buddy-card:hover .buddy-avatar-image,.buddy-card:focus-visible .buddy-avatar-image{filter:drop-shadow(0 22px 28px #c7f36b2d)}
+@keyframes buddy-avatar-enter{
+  0%{opacity:0;transform:translate3d(calc(-50% + 125px),28px,0) scale(.78) rotate(4deg);filter:blur(7px)}
+  68%{opacity:1;transform:translate3d(calc(-50% - 7px),-3px,0) scale(1.025) rotate(-1deg);filter:blur(0)}
+  100%{opacity:1;transform:translate3d(-50%,0,0) scale(1) rotate(0);filter:blur(0)}
+}
+@keyframes buddy-avatar-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:800px){.buddy-stage{min-height:350px}.buddy-avatar-arrival{width:min(100%,330px)}}
+@media(max-width:540px){.buddy-stage{min-height:330px}.buddy-avatar-arrival{width:min(100%,310px)}}
+@media(prefers-reduced-motion:reduce){.buddy-avatar-arrival{opacity:1;transform:translate3d(-50%,0,0) scale(1);animation:none!important;filter:none!important}.buddy-avatar-image{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -199,7 +217,7 @@
 <div class="buddy-speech"><span class="buddy-speech-kicker"><i></i> HEY THERE</span><p>Curious about my journey?</p><strong>Tap the avatar or explore below ↘</strong></div>
 <span class="buddy-chip buddy-chip-one">END-TO-END OWNERSHIP</span>
 <span class="buddy-chip buddy-chip-two">PERFORMANCE FIRST</span>
-<div class="buddy-illustration"><img class="buddy-avatar-image" alt="" width="360" height="321" decoding="async" fetchpriority="high"></div>
+<div class="buddy-illustration"><div class="buddy-avatar-arrival"><img class="buddy-avatar-image" src="assets/gaurav-developer-avatar.webp" alt="3D-style illustration of a software engineer with glasses and headphones, working at a laptop" width="340" height="303" decoding="async" fetchpriority="high"></div></div>
 <div class="buddy-books" aria-label="Business Solutions, Leadership, Ownership and Technical skills">
 <div class="buddy-book book-business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM8 8V5h8v3M4 12h16"/></svg><span>Business Solutions</span></div>
 <div class="buddy-book book-leadership"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c.3-4 2.1-6 6-6s5.7 2 6 6M14 14c3.4-.8 5.8.9 6.2 4"/></svg><span>Leadership</span></div>
@@ -247,21 +265,6 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
-const buddyAvatar=document.querySelector('.buddy-avatar-image');
-if(buddyAvatar){
-  const avatarParts=['assets/buddy-avatar-0.txt','assets/buddy-avatar-1.txt','assets/buddy-avatar-2.txt','assets/buddy-avatar-3.txt','assets/buddy-avatar-4.txt'];
-  Promise.all(avatarParts.map(async path=>{
-    const response=await fetch(path,{cache:'force-cache'});
-    if(!response.ok) throw new Error('Avatar asset unavailable');
-    return (await response.text()).trim();
-  })).then(parts=>{
-    const dataUrl='data:image/webp;base64,'+parts.join('');
-    const probe=new Image();
-    probe.onload=()=>{buddyAvatar.src=dataUrl;buddyAvatar.classList.add('is-loaded')};
-    probe.onerror=()=>buddyAvatar.classList.add('avatar-load-failed');
-    probe.src=dataUrl;
-  }).catch(()=>buddyAvatar.classList.add('avatar-load-failed'));
-}
 
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
